@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'dart:async';
+import 'listview.dart';
+import 'main2.dart';
 
 void main() {
   runApp(const MyApp());
@@ -12,224 +13,340 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color.fromARGB(255, 209, 208, 252),
-        ),
-      ),
-      home: const MyHomePage(title: ''),
+      debugShowCheckedModeBanner: false,
+      home: const LoginPage(),
+      routes: {'/profile': (context) => const ProfilePage()},
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  final String title;
+class ProfilePage extends StatefulWidget {
+  const ProfilePage({super.key});
 
   @override
-  State<MyHomePage> createState() => _MyHomePageState();
+  State<ProfilePage> createState() => _ProfilePageState();
 }
 
-class _MyHomePageState extends State<MyHomePage> {
-  final TextEditingController _usernameController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
-
-  String _buttonText = "Login";
-  Timer? _resetTimer;
-  @override
-  void dispose() {
-    _resetTimer?.cancel();
-    _usernameController.dispose();
-    _passwordController.dispose();
-    super.dispose();
-  }
-
-  void _onLoginPressed() {
-    setState(() {
-      _buttonText =
-          "Username: ${_usernameController.text}  Password: ${_passwordController.text}";
-    });
-
-    _resetTimer?.cancel();
-    _resetTimer = Timer(const Duration(seconds: 3), () {
-      if (!mounted) return;
-      setState(() {
-        _buttonText = "Login";
-      });
-    });
-  }
-
-  InputDecoration _inputDecoration(String hint, int focusedAlpha) {
-    return InputDecoration(
-      filled: true,
-      fillColor: const Color.fromARGB(255, 45, 54, 53),
-      hintText: hint,
-      hintStyle: const TextStyle(color: Colors.grey),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-      border: OutlineInputBorder(
-        borderSide: const BorderSide(
-          color: Color.fromARGB(129, 255, 255, 255),
-          width: 1,
-        ),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderSide: const BorderSide(
-          color: Color.fromARGB(127, 255, 255, 255),
-          width: 1,
-        ),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderSide: BorderSide(
-          color: Color.fromARGB(focusedAlpha, 255, 255, 255),
-          width: 1.5,
-        ),
-        borderRadius: BorderRadius.circular(8),
-      ),
-    );
-  }
+class _ProfilePageState extends State<ProfilePage> {
+  int selectedIndex = 2;
 
   @override
   Widget build(BuildContext context) {
-    final fieldWidth = MediaQuery.sizeOf(context).width * 0.8;
-
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: const Color.fromARGB(0, 25, 32, 36),
-        foregroundColor: Colors.transparent,
-        title: Text(widget.title),
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 25.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              const SizedBox(height: 5),
-              Container(
-                padding: const EdgeInsets.all(3),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: const Color.fromARGB(136, 8, 8, 8),
-                    width: 2,
-                  ),
-                ),
-                child: ClipOval(
-                  child: Image.asset(
-                    "assets/Layer 1.png",
-                    fit: BoxFit.cover,
-                    alignment: Alignment(-1, -0.75),
-                    width: 125,
-                    height: 125,
-                  ),
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              decoration: const BoxDecoration(
+                color: Color.fromARGB(255, 59, 65, 68),
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(15),
+                  bottomRight: Radius.circular(15),
                 ),
               ),
-              const SizedBox(height: 10),
-              Container(
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: const Color.fromARGB(255, 37, 44, 48),
-                  borderRadius: BorderRadius.circular(10),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.1),
-                      blurRadius: 10,
-                      spreadRadius: 2,
-                      offset: const Offset(0, 4),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.white,
+                      border: Border.all(color: Colors.black, width: 1),
                     ),
-                  ],
-                ),
-                child: Column(
-                  children: [
-                    const Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    child: ClipOval(
+                      child: Image.asset(
+                        "assets/Layer 1.png",
+                        fit: BoxFit.cover,
+                        alignment: Alignment(-1, -0.75),
+                        width: 70,
+                        height: 70,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 20),
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: .spaceBetween,
                       children: [
                         Text(
                           "Stevan Fleming",
                           style: TextStyle(
+                            fontSize: 25,
+                            fontWeight: FontWeight.w600,
                             color: Colors.white,
-                            fontSize: 40,
-                            fontWeight: FontWeight.bold,
                           ),
                         ),
-                      ],
-                    ),
-                    const Row(
-                      children: [
                         Text(
-                          "Username :",
-                          style: TextStyle(color: Colors.white),
+                          "5240411026",
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w200,
+                            color: Color.fromARGB(171, 255, 255, 255),
+                          ),
+                          textAlign: TextAlign.end,
                         ),
                       ],
                     ),
-                    const SizedBox(height: 10),
-                    SizedBox(
-                      width: fieldWidth,
-                      height: 60,
-                      child: TextField(
-                        controller: _usernameController,
-                        decoration: _inputDecoration(
-                          "Isi Username Anda....",
-                          176,
+                  ),
+                  const SizedBox(width: 60),
+                  IconButton(
+                    onPressed: () => {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const KelasPemograman(),
                         ),
-                        style: const TextStyle(color: Colors.white),
-                        cursorColor: Colors.white,
-                        maxLength: 50,
+                      ),
+                    },
+                    icon: const Icon(
+                      Icons.settings_outlined,
+                      color: Colors.white,
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () {
+                      showDialog(
+                        context: context,
+                        builder: (context) {
+                          return AlertDialog(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            icon: const Icon(
+                              Icons.notifications_active_rounded,
+                              color: Color.fromARGB(255, 74, 82, 88),
+                              size: 48,
+                            ),
+                            title: const Text(
+                              'Informasi Terbaru',
+                              textAlign: TextAlign.center,
+                            ),
+                            content: const Text(
+                              'Selamat datang! '
+                              'Periksa informasi dan notifikasi '
+                              'terbaru Anda di sini.',
+                              textAlign: TextAlign.center,
+                            ),
+                            actionsAlignment: MainAxisAlignment.center,
+                            actions: [
+                              ElevatedButton(
+                                onPressed: () {
+                                  Navigator.pop(context);
+                                },
+                                child: const Text('Mengerti'),
+                              ),
+                            ],
+                          );
+                        },
+                      );
+                    },
+                    icon: const Icon(
+                      Icons.notifications_none_outlined,
+                      color: Colors.white,
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () => Navigator.pop(context),
+                    icon: const Icon(
+                      Icons.logout_outlined,
+                      color: Colors.white,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  children: [
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(18),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black,
+                            blurRadius: 10,
+                            offset: const Offset(0, 3),
+                          ),
+                        ],
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Container 1",
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          SizedBox(height: 12),
+
+                          Text(
+                            'Ini adalah satu Container dibagian'
+                            'Ini adalah satu Container dibagian'
+                            'Ini adalah satu Container dibagian'
+                            'Ini adalah satu Container dibagian',
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 10),
-                    const Row(
-                      children: [
-                        Text(
-                          "Password :",
-                          style: TextStyle(color: Colors.white),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    SizedBox(
-                      width: fieldWidth,
-                      height: 60,
-                      child: TextField(
-                        controller: _passwordController,
-                        decoration: _inputDecoration(
-                          "Isi Password Anda...",
-                          172,
-                        ),
-                        style: const TextStyle(color: Colors.white),
-                        cursorColor: Colors.white,
-                        maxLength: 10,
+                    SizedBox(height: 15),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(18),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black,
+                            blurRadius: 10,
+                            offset: const Offset(0, 3),
+                          ),
+                        ],
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Container 1",
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          SizedBox(height: 12),
+
+                          Text(
+                            'Ini adalah satu Container dibagian'
+                            'Ini adalah satu Container dibagian'
+                            'Ini adalah satu Container dibagian'
+                            'Ini adalah satu Container dibagian',
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 30),
-                    SizedBox(
-                      width: fieldWidth,
-                      height: 50,
-                      child: FloatingActionButton.extended(
-                        onPressed: _onLoginPressed,
-                        label: Text(
-                          _buttonText,
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
+                    SizedBox(height: 15),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(18),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black,
+                            blurRadius: 10,
+                            offset: const Offset(0, 3),
+                          ),
+                        ],
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Container 1",
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          SizedBox(height: 12),
+
+                          Text(
+                            'Ini adalah satu Container dibagian'
+                            'Ini adalah satu Container dibagian'
+                            'Ini adalah satu Container dibagian'
+                            'Ini adalah satu Container dibagian',
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: 20),
+
+                    Container(
+                      decoration: BoxDecoration(
+                        color: const Color.fromARGB(255, 255, 255, 255),
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(5),
+                          topRight: Radius.circular(5),
                         ),
-                        backgroundColor: const Color.fromARGB(
-                          124,
-                          111,
-                          143,
-                          136,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.08),
+                            blurRadius: 8,
+                            offset: const Offset(0, -3),
+                          ),
+                        ],
+                      ),
+                      child: BottomNavigationBar(
+                        type: BottomNavigationBarType.fixed,
+                        currentIndex: selectedIndex,
+                        onTap: (index) {
+                          setState(() {
+                            selectedIndex = index;
+                          });
+                          if (index == 3) {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const KelasPemograman(),
+                              ),
+                            );
+                          }
+                        },
+
+                        selectedItemColor: const Color.fromARGB(
+                          255,
+                          62,
+                          69,
+                          73,
                         ),
-                        foregroundColor: Colors.white,
+                        unselectedItemColor: Colors.grey,
+                        backgroundColor: Colors.white,
+                        elevation: 0,
+                        selectedFontSize: 11,
+                        unselectedFontSize: 11,
+
+                        items: const [
+                          BottomNavigationBarItem(
+                            icon: Icon(Icons.home_rounded),
+                            label: 'Beranda',
+                          ),
+                          BottomNavigationBarItem(
+                            icon: Icon(Icons.restaurant),
+                            label: 'Food',
+                          ),
+                          BottomNavigationBarItem(
+                            icon: Icon(Icons.qr_code_scanner),
+                            label: 'QRIS',
+                          ),
+                          BottomNavigationBarItem(
+                            icon: Icon(Icons.class_outlined),
+                            label: 'Kelas',
+                          ),
+                          BottomNavigationBarItem(
+                            icon: Icon(Icons.people_outline),
+                            label: 'Loyalty',
+                          ),
+                        ],
                       ),
                     ),
                   ],
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
